@@ -1,0 +1,1766 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chapter 12 – The Process of Speaking | ScholarNest</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0f1e3a;
+    --navy-mid: #162848;
+    --navy-light: #1e3560;
+    --gold: #c9962a;
+    --gold-light: #e8b84b;
+    --gold-pale: #fdf3dc;
+    --cream: #faf8f4;
+    --text: #1a1a2e;
+    --text-muted: #5a6275;
+    --white: #ffffff;
+    --border: #e2d9c8;
+    --success: #2a7a4b;
+    --accent: #c9962a;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--navy);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    border-bottom: 3px solid var(--gold);
+  }
+
+  .header-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    width: 42px;
+    height: 42px;
+  }
+
+  .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.35rem;
+    color: var(--white);
+    letter-spacing: 0.02em;
+  }
+
+  .logo-text span { color: var(--gold-light); }
+
+  nav {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  nav a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 500;
+    padding: 6px 10px;
+    border-radius: 4px;
+    transition: all 0.2s;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+  nav a:hover { color: var(--gold-light); background: rgba(255,255,255,0.07); }
+
+  /* ── HERO ── */
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 60%, #2a4a7a 100%);
+    padding: 5rem 2rem 4rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; right: -60px;
+    width: 350px; height: 350px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,150,42,0.15) 0%, transparent 70%);
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(201,150,42,0.1) 0%, transparent 70%);
+  }
+
+  .chapter-badge {
+    display: inline-block;
+    background: rgba(201,150,42,0.2);
+    border: 1px solid var(--gold);
+    color: var(--gold-light);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 5px 16px;
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.2rem, 5vw, 3.8rem);
+    color: var(--white);
+    line-height: 1.15;
+    margin-bottom: 1.2rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero h1 em {
+    color: var(--gold-light);
+    font-style: normal;
+  }
+
+  .hero-sub {
+    color: rgba(255,255,255,0.65);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto 2.5rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-stats {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    flex-wrap: wrap;
+    position: relative;
+    z-index: 1;
+  }
+
+  .stat {
+    text-align: center;
+  }
+
+  .stat-num {
+    display: block;
+    font-family: 'Playfair Display', serif;
+    font-size: 2.2rem;
+    color: var(--gold-light);
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.5);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-top: 4px;
+  }
+
+  /* ── TOC ── */
+  .toc-bar {
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 2rem;
+  }
+
+  .toc-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .toc-label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.6rem;
+  }
+
+  .toc-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .toc-links a {
+    font-size: 0.78rem;
+    color: var(--navy);
+    text-decoration: none;
+    background: var(--cream);
+    border: 1px solid var(--border);
+    padding: 4px 12px;
+    border-radius: 20px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+
+  .toc-links a:hover {
+    background: var(--navy);
+    color: var(--white);
+    border-color: var(--navy);
+  }
+
+  /* ── MAIN LAYOUT ── */
+  .main {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+
+  /* ── SECTION ── */
+  .section {
+    background: var(--white);
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(15,30,58,0.05);
+  }
+
+  .section-header {
+    background: var(--navy);
+    padding: 1.4rem 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .section-number {
+    background: var(--gold);
+    color: var(--navy);
+    font-family: 'Playfair Display', serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    color: var(--white);
+  }
+
+  .section-title span {
+    color: var(--gold-light);
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    display: block;
+    margin-bottom: 2px;
+  }
+
+  .section-body {
+    padding: 2rem;
+  }
+
+  /* ── INTRO SECTION SPECIAL ── */
+  .intro-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: start;
+  }
+
+  @media (max-width: 768px) {
+    .intro-body { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+
+  .intro-text p {
+    color: var(--text-muted);
+    margin-bottom: 1rem;
+    font-size: 0.95rem;
+  }
+
+  /* ── MEHRABIAN DIAGRAM ── */
+  .mehrabian-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+  }
+
+  .mehrabian-title {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .pie-container {
+    position: relative;
+    width: 200px;
+    height: 200px;
+  }
+
+  .pie-container svg { width: 100%; height: 100%; }
+
+  .pie-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+  }
+
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.85rem;
+  }
+
+  .legend-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+
+  .legend-pct {
+    font-weight: 700;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* ── CARDS GRID ── */
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+
+  .card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.2rem;
+    border-left: 4px solid var(--gold);
+  }
+
+  .card-icon {
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .card h4 {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--navy);
+    margin-bottom: 0.4rem;
+  }
+
+  .card p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+  }
+
+  /* ── AUDIENCE GRID ── */
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .audience-item {
+    background: var(--gold-pale);
+    border: 1px solid #e8d5a0;
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--navy);
+  }
+
+  .audience-item .num {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--gold);
+    width: 22px;
+    flex-shrink: 0;
+  }
+
+  /* ── PROCESS FLOW ── */
+  .process-flow {
+    display: flex;
+    gap: 0;
+    align-items: stretch;
+    flex-wrap: wrap;
+    margin-top: 1rem;
+  }
+
+  .flow-step {
+    flex: 1;
+    min-width: 140px;
+    background: var(--navy);
+    color: white;
+    padding: 1.2rem 1rem;
+    text-align: center;
+    position: relative;
+  }
+
+  .flow-step:first-child { border-radius: 8px 0 0 8px; }
+  .flow-step:last-child { border-radius: 0 8px 8px 0; }
+
+  .flow-step:not(:last-child)::after {
+    content: '›';
+    position: absolute;
+    right: -12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: var(--gold);
+    color: var(--navy);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    font-weight: 700;
+    z-index: 2;
+    line-height: 24px;
+  }
+
+  .flow-step .step-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--gold-light);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  .flow-step .step-label {
+    font-size: 0.88rem;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  /* ── APPROACH TABLE ── */
+  .approach-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 1rem;
+    font-size: 0.88rem;
+  }
+
+  .approach-table th {
+    background: var(--navy);
+    color: var(--white);
+    padding: 0.8rem 1rem;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .approach-table th:first-child { border-radius: 8px 0 0 0; }
+  .approach-table th:last-child { border-radius: 0 8px 0 0; }
+
+  .approach-table td {
+    padding: 0.9rem 1rem;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+
+  .approach-table tr:nth-child(even) td { background: var(--cream); }
+  .approach-table tr:last-child td:first-child { border-radius: 0 0 0 8px; }
+  .approach-table tr:last-child td:last-child { border-radius: 0 0 8px 0; }
+
+  .approach-name {
+    font-weight: 700;
+    color: var(--navy);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── HIGHLIGHT BOX ── */
+  .highlight {
+    background: var(--gold-pale);
+    border-left: 4px solid var(--gold);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+  }
+
+  .highlight p {
+    font-size: 0.88rem;
+    color: var(--navy-mid);
+    margin: 0;
+  }
+
+  .highlight strong { color: var(--navy); }
+
+  /* ── STRUCTURE DIAGRAM ── */
+  .speech-structure {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 1.5rem 0;
+    align-items: center;
+  }
+
+  .struct-block {
+    width: 100%;
+    max-width: 500px;
+    padding: 1.2rem 1.5rem;
+    border-radius: 8px;
+    text-align: center;
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .struct-block h4 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .struct-block p {
+    font-size: 0.82rem;
+    line-height: 1.5;
+  }
+
+  .struct-intro {
+    background: #162848;
+    color: white;
+    border-radius: 8px 8px 0 0;
+    margin-bottom: 0;
+    padding-bottom: 1.5rem;
+  }
+
+  .struct-body-block {
+    background: var(--navy);
+    color: white;
+    margin: 2px 0;
+    width: calc(100% - 40px);
+    max-width: 460px;
+  }
+
+  .struct-conclusion {
+    background: #162848;
+    color: white;
+    border-radius: 0 0 8px 8px;
+    margin-top: 0;
+    padding-top: 1.5rem;
+  }
+
+  .struct-arrow {
+    color: var(--gold);
+    font-size: 1.4rem;
+    line-height: 1;
+    margin: 2px 0;
+  }
+
+  /* ── PATTERNS GRID ── */
+  .patterns-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .pattern-card {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .pattern-head {
+    background: var(--navy-mid);
+    color: white;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  .pattern-icon { font-size: 1.2rem; }
+
+  .pattern-head h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .pattern-body {
+    padding: 0.9rem 1rem;
+    background: var(--cream);
+  }
+
+  .pattern-body p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.4rem;
+  }
+
+  .pattern-eg {
+    font-size: 0.77rem;
+    color: var(--gold);
+    font-style: italic;
+    font-weight: 600;
+  }
+
+  /* ── TECHNIQUES ── */
+  .techniques-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .techniques-list { grid-template-columns: 1fr; }
+  }
+
+  .technique-item {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .technique-head {
+    background: var(--navy);
+    color: var(--gold-light);
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .technique-body {
+    background: var(--cream);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ── INTRO METHODS ── */
+  .intro-methods {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .intro-method {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.8rem 1rem;
+    font-size: 0.83rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+    color: var(--navy);
+  }
+
+  .intro-method .m-num {
+    background: var(--gold);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.7rem;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  /* ── CONCLUSION TECHNIQUES ── */
+  .conclusion-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .conc-item {
+    background: var(--navy);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+    font-size: 0.83rem;
+    text-align: center;
+  }
+
+  .conc-item .ci {
+    font-size: 1.5rem;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── MANNER TABLE ── */
+  .manner-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  .manner-card {
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+  }
+
+  .manner-head {
+    background: linear-gradient(135deg, var(--navy), var(--navy-light));
+    color: white;
+    padding: 0.8rem 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .manner-head h4 { font-size: 0.9rem; font-weight: 700; }
+  .manner-head .mi { font-size: 1.2rem; }
+
+  .manner-body {
+    background: var(--cream);
+    padding: 0.8rem 1rem;
+    font-size: 0.82rem;
+    color: var(--text-muted);
+  }
+
+  /* ── BODY LANGUAGE ── */
+  .body-lang-diagram {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    padding: 1.5rem;
+    background: var(--cream);
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+
+  .body-lang-center {
+    background: var(--navy);
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    text-align: center;
+  }
+
+  .body-lang-spokes {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+    gap: 1rem;
+    width: 100%;
+  }
+
+  .spoke-item {
+    background: var(--white);
+    border: 2px solid var(--border);
+    border-radius: 10px;
+    padding: 1rem;
+    text-align: center;
+    border-top: 3px solid var(--gold);
+  }
+
+  .spoke-item .si { font-size: 1.8rem; margin-bottom: 0.4rem; }
+  .spoke-item h4 { font-size: 0.85rem; font-weight: 700; color: var(--navy); margin-bottom: 0.3rem; }
+  .spoke-item p { font-size: 0.78rem; color: var(--text-muted); line-height: 1.4; }
+
+  /* ── AV AIDS ── */
+  .av-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.75rem;
+    margin-top: 1rem;
+  }
+
+  .av-item {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 0.9rem;
+    font-size: 0.82rem;
+    color: var(--navy);
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  /* ── TIPS BLOCK ── */
+  .tips-list {
+    list-style: none;
+    margin-top: 1rem;
+  }
+
+  .tips-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: flex-start;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    color: var(--text);
+  }
+
+  .tips-list li:last-child { border-bottom: none; }
+
+  .tips-list li::before {
+    content: '✦';
+    color: var(--gold);
+    font-size: 0.7rem;
+    margin-top: 5px;
+    flex-shrink: 0;
+  }
+
+  /* ── TIMING DIAGRAM ── */
+  .timing-diagram {
+    margin: 1.5rem 0;
+    background: var(--cream);
+    border-radius: 8px;
+    padding: 1.5rem;
+  }
+
+  .timing-label {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-bottom: 0.75rem;
+  }
+
+  .timing-bar-wrap {
+    position: relative;
+    height: 60px;
+    background: var(--white);
+    border-radius: 8px;
+    border: 1px solid var(--border);
+    overflow: hidden;
+    margin-bottom: 0.5rem;
+  }
+
+  .timing-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #1e3560 0%, var(--gold) 40%, var(--gold-light) 65%, #1e3560 100%);
+    border-radius: 8px;
+  }
+
+  .timing-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.72rem;
+    color: var(--text-muted);
+  }
+
+  /* ── SECTION INTRO TEXT ── */
+  .section-intro {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-bottom: 1.5rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  /* ── DISCUSSION ── */
+  .discussion-box {
+    background: var(--navy);
+    color: white;
+    border-radius: 8px;
+    padding: 1.5rem 2rem;
+    margin-top: 1rem;
+  }
+
+  .discussion-box h4 {
+    font-family: 'Playfair Display', serif;
+    color: var(--gold-light);
+    margin-bottom: 1rem;
+    font-size: 1.1rem;
+  }
+
+  .discussion-box ul {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+  }
+
+  @media (max-width: 600px) {
+    .discussion-box ul { grid-template-columns: 1fr; }
+  }
+
+  .discussion-box li {
+    font-size: 0.85rem;
+    display: flex;
+    gap: 0.5rem;
+    color: rgba(255,255,255,0.8);
+  }
+
+  .discussion-box li::before {
+    content: '→';
+    color: var(--gold-light);
+    flex-shrink: 0;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    color: rgba(255,255,255,0.5);
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.8rem;
+    margin-top: 3rem;
+    border-top: 3px solid var(--gold);
+  }
+
+  footer .footer-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--white);
+    margin-bottom: 0.5rem;
+  }
+
+  footer .footer-logo span { color: var(--gold-light); }
+
+  .subtitle-tag {
+    display: inline-block;
+    font-size: 0.72rem;
+    background: rgba(201,150,42,0.15);
+    color: var(--gold-light);
+    padding: 2px 10px;
+    border-radius: 12px;
+    margin-left: 8px;
+    vertical-align: middle;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── NOTES CARD ── */
+  .notes-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--navy);
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.87rem;
+  }
+
+  .notes-card .nc-label {
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--gold);
+    font-weight: 700;
+    margin-bottom: 0.4rem;
+  }
+
+  /* ── ENVIRONMENT DIAGRAM ── */
+  .env-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  @media (max-width: 600px) {
+    .env-grid { grid-template-columns: 1fr; }
+  }
+
+  .env-block {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .env-head {
+    background: var(--navy-mid);
+    color: white;
+    padding: 0.6rem 1rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+
+  .env-items {
+    padding: 0.8rem 1rem;
+    background: var(--cream);
+  }
+
+  .env-items p {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-bottom: 0.3rem;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+
+  .env-items p::before {
+    content: '•';
+    color: var(--gold);
+    font-size: 1rem;
+  }
+
+  /* TAG */
+  .tag {
+    display: inline-block;
+    background: var(--gold-pale);
+    color: var(--gold);
+    border: 1px solid #e8d5a0;
+    font-size: 0.7rem;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="header-inner">
+    <a href="#" class="logo">
+      <!-- ScholarNest SVG Logo -->
+      <svg class="logo-icon" viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="21" cy="21" r="21" fill="#c9962a"/>
+        <path d="M21 8 L33 15 L33 22 C33 29 27 34.5 21 36 C15 34.5 9 29 9 22 L9 15 Z" fill="#0f1e3a"/>
+        <path d="M15 20 L21 17 L27 20 L21 23 Z" fill="#c9962a"/>
+        <path d="M21 23 L21 29" stroke="#c9962a" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M13 18 L21 14 L29 18" stroke="#e8b84b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        <circle cx="21" cy="14" r="1.5" fill="#e8b84b"/>
+      </svg>
+      <span class="logo-text">Scholar<span>Nest</span></span>
+    </a>
+    <nav>
+      <a href="#audience">Audience</a>
+      <a href="#preparation">Preparation</a>
+      <a href="#structure">Structure</a>
+      <a href="#delivery">Delivery</a>
+      <a href="#bodylang">Body Language</a>
+      <a href="#avaid">AV Aids</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="chapter-badge">Chapter 12 · Communication Skills</div>
+  <h1>The Process of<br><em>Speaking</em></h1>
+  <p class="hero-sub">A comprehensive guide to mastering oral communication — from audience research to effective delivery techniques.</p>
+  <div class="hero-stats">
+    <div class="stat"><span class="stat-num">11</span><span class="stat-label">Major Sections</span></div>
+    <div class="stat"><span class="stat-num">55%</span><span class="stat-label">Non-Verbal Impact</span></div>
+    <div class="stat"><span class="stat-num">6</span><span class="stat-label">Speech Patterns</span></div>
+    <div class="stat"><span class="stat-num">9</span><span class="stat-label">Voice Elements</span></div>
+  </div>
+</div>
+
+<!-- TOC -->
+<div class="toc-bar">
+  <div class="toc-inner">
+    <div class="toc-label">Quick Navigation</div>
+    <div class="toc-links">
+      <a href="#overview">Overview</a>
+      <a href="#audience">12.1 Audience Research</a>
+      <a href="#preparation">12.2 Subject Preparation</a>
+      <a href="#structure">12.2.6 Structure</a>
+      <a href="#mainbody">12.2.7 Main Body</a>
+      <a href="#intro">12.3 Introduction</a>
+      <a href="#conclusion">12.4 Conclusion</a>
+      <a href="#notes">12.5 Notes</a>
+      <a href="#environment">12.6 Environment</a>
+      <a href="#delivery">12.7 Manner of Speaking</a>
+      <a href="#timing">12.8 Timing</a>
+      <a href="#bodylang">12.9 Body Language</a>
+      <a href="#avaid">12.10 AV Aids</a>
+      <a href="#discussion">12.11 Discussion</a>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <!-- OVERVIEW -->
+  <div class="section" id="overview">
+    <div class="section-header">
+      <div class="section-number">●</div>
+      <div class="section-title">
+        <span>Introduction</span>
+        Overview of Speaking
+      </div>
+    </div>
+    <div class="section-body">
+      <div class="intro-body">
+        <div class="intro-text">
+          <p>Speaking is a natural mode of expression — we speak far more than we write. The language and manner of our speech changes with our audience and situation. We talk, converse, state, instruct, advise, address, lecture, and express moods through shouting or even silence. All are forms of speaking.</p>
+          <p>When we communicate through speaking, we are judged by how well we connect. A great speaker imports new knowledge, chooses words well, binds the audience emotionally, and lets their personality shine through speech.</p>
+          <div class="highlight">
+            <p><strong>Key Insight:</strong> Research by Albert Mehrabian shows that a total message in speech is divided across three channels — words, voice, and non-verbal signals.</p>
+          </div>
+        </div>
+        <div class="mehrabian-wrap">
+          <div class="mehrabian-title">Mehrabian's Communication Breakdown</div>
+          <!-- SVG Pie Chart -->
+          <div class="pie-container">
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+              <!-- 55% Non-Verbal: dark navy, 0 to 198deg -->
+              <circle cx="100" cy="100" r="80" fill="transparent" stroke="#0f1e3a" stroke-width="80"
+                stroke-dasharray="276.46 502.65" stroke-dashoffset="0" transform="rotate(-90 100 100)"/>
+              <!-- 38% Vocal: gold, 198deg onwards -->
+              <circle cx="100" cy="100" r="80" fill="transparent" stroke="#c9962a" stroke-width="80"
+                stroke-dasharray="190.85 502.65" stroke-dashoffset="-276.46" transform="rotate(-90 100 100)"/>
+              <!-- 7% Verbal: light -->
+              <circle cx="100" cy="100" r="80" fill="transparent" stroke="#e8b84b" stroke-width="80"
+                stroke-dasharray="35.19 502.65" stroke-dashoffset="-467.31" transform="rotate(-90 100 100)"/>
+              <circle cx="100" cy="100" r="42" fill="#faf8f4"/>
+              <text x="100" y="96" text-anchor="middle" font-family="Playfair Display, serif" font-size="18" font-weight="700" fill="#0f1e3a">Total</text>
+              <text x="100" y="113" text-anchor="middle" font-family="Inter, sans-serif" font-size="10" fill="#5a6275">Message</text>
+            </svg>
+          </div>
+          <div class="pie-legend">
+            <div class="legend-item"><div class="legend-dot" style="background:#0f1e3a"></div><span class="legend-pct" style="color:#0f1e3a">55%</span> — Facial/Non-verbal</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#c9962a"></div><span class="legend-pct" style="color:#c9962a">38%</span> — Vocal (Voice & Tone)</div>
+            <div class="legend-item"><div class="legend-dot" style="background:#e8b84b"></div><span class="legend-pct" style="color:#b8860b">7%</span> — Verbal (Words)</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.1 AUDIENCE RESEARCH -->
+  <div class="section" id="audience">
+    <div class="section-header">
+      <div class="section-number">1</div>
+      <div class="section-title">
+        <span>Section 12.1</span>
+        Who? — Audience Research
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The audience determines the material and approach for any speech. Understanding your audience is the first and most critical skill in speaking.</p>
+      <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem;">Regard the audience — look into these <strong>16 factors</strong> that determine the nature of the audience:</p>
+      <div class="audience-grid">
+        <div class="audience-item"><span class="num">1</span> Number of Members</div>
+        <div class="audience-item"><span class="num">2</span> Nature of Purpose</div>
+        <div class="audience-item"><span class="num">3</span> Age Group</div>
+        <div class="audience-item"><span class="num">4</span> Sex</div>
+        <div class="audience-item"><span class="num">5</span> Academic Background</div>
+        <div class="audience-item"><span class="num">6</span> Subject Knowledge</div>
+        <div class="audience-item"><span class="num">7</span> Interest</div>
+        <div class="audience-item"><span class="num">8</span> State of Mind</div>
+        <div class="audience-item"><span class="num">9</span> Physical State</div>
+        <div class="audience-item"><span class="num">10</span> Expectations</div>
+        <div class="audience-item"><span class="num">11</span> Cultural Background</div>
+        <div class="audience-item"><span class="num">12</span> Social Background</div>
+        <div class="audience-item"><span class="num">13</span> Biases & Prejudices</div>
+        <div class="audience-item"><span class="num">14</span> Level of Concentration</div>
+        <div class="audience-item"><span class="num">15</span> Vocabulary Level</div>
+        <div class="audience-item"><span class="num">16</span> Analytical Capability</div>
+      </div>
+      <div class="highlight" style="margin-top:1.5rem">
+        <p><strong>Why it matters:</strong> If the speaker's language doesn't match the audience's taste, interpretative and analytical ability, it results in loss of trust, lack of concentration, noise, and unrest. An efficient speaker prepares material accordingly.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.2 PREPARATION -->
+  <div class="section" id="preparation">
+    <div class="section-header">
+      <div class="section-number">2</div>
+      <div class="section-title">
+        <span>Section 12.2</span>
+        What? — Preparation of Subject Matter
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The primary concern in preparing a speech is determining its <strong>objectives</strong>. What do you want to achieve?</p>
+      <div class="cards">
+        <div class="card"><div class="card-icon">🎯</div><h4>Persuade</h4><p>Make listeners believe or do what you want.</p></div>
+        <div class="card"><div class="card-icon">📚</div><h4>Teach</h4><p>Impart knowledge about what you presume listeners need to know.</p></div>
+        <div class="card"><div class="card-icon">💡</div><h4>Stimulate</h4><p>Raise issues that require the audience to ponder and think.</p></div>
+        <div class="card"><div class="card-icon">📢</div><h4>Inform</h4><p>Share information the audience should know.</p></div>
+        <div class="card"><div class="card-icon">😄</div><h4>Entertain</h4><p>Bring humorous elements to engage the audience.</p></div>
+      </div>
+
+      <h3 style="margin:1.5rem 0 0.5rem;font-size:1rem;color:var(--navy)">12.2.1 Subject Competence</h3>
+      <p style="font-size:0.87rem;color:var(--text-muted)">After setting objectives and considering the audience, the speaker must identify a subject they are <em>competent enough</em> to handle. All thoughts and ideas must be written down on paper first.</p>
+
+      <h3 style="margin:1.5rem 0 0.5rem;font-size:1rem;color:var(--navy)">12.2.2–12.2.4 Approaches to Text Preparation</h3>
+      <table class="approach-table">
+        <thead>
+          <tr><th>Approach</th><th>How It Works</th><th>Best For</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><div class="approach-name">⚡ Impromptu Writing</div></td>
+            <td style="font-size:0.85rem;color:var(--text-muted)">No text prepared beforehand. Speaker marshals ideas on the spot, coordinating several mental processes simultaneously.</td>
+            <td><span class="tag">Few Speakers</span></td>
+          </tr>
+          <tr>
+            <td><div class="approach-name">🧠 Brainstorming & Pattern Notes</div></td>
+            <td style="font-size:0.85rem;color:var(--text-muted)">Write the objective at the top. Place the main theme in the centre of a circle. Branch out connecting ideas freely, then group common thoughts into a logical order.</td>
+            <td><span class="tag">Creative Minds</span></td>
+          </tr>
+          <tr>
+            <td><div class="approach-name">📖 Extensive Writing</div></td>
+            <td style="font-size:0.85rem;color:var(--text-muted)">Consult multiple sources — books, journals, newspapers, magazines, electronic media. Collect notes, build a framework/outline based on a thesis, then reinforce with details.</td>
+            <td><span class="tag">Thorough Prep</span></td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h3 style="margin:1.5rem 0 0.5rem;font-size:1rem;color:var(--navy)">12.2.5 Constraints & The Three Stages</h3>
+      <p style="font-size:0.87rem;color:var(--text-muted);margin-bottom:1rem;">The biggest constraint is putting all thoughts in order. The preparation should follow three stages:</p>
+      <div class="process-flow">
+        <div class="flow-step"><div class="step-num">Stage 1</div><div class="step-label">Production<br><small style="font-size:0.7rem;opacity:0.7">Dig out facts from memory without overtaxing analysis</small></div></div>
+        <div class="flow-step"><div class="step-num">Stage 2</div><div class="step-label">Analysis<br><small style="font-size:0.7rem;opacity:0.7">Analyse thoughts for accuracy, relevance & audience interest</small></div></div>
+        <div class="flow-step"><div class="step-num">Stage 3</div><div class="step-label">Organisation<br><small style="font-size:0.7rem;opacity:0.7">Arrange thoughts in sequential order to prepare the text</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.2.6 STRUCTURE -->
+  <div class="section" id="structure">
+    <div class="section-header">
+      <div class="section-number">3</div>
+      <div class="section-title">
+        <span>Section 12.2.6</span>
+        Structuring the Subject Matter
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">A speech has <strong>three fundamental parts</strong>. This structure helps the speaker organise, maintain clarity, and keep the audience engaged throughout.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:start">
+        <div>
+          <div class="speech-structure">
+            <div class="struct-block struct-intro">
+              <h4>Introduction</h4>
+              <p>Grabs attention, establishes rapport, previews the main body</p>
+            </div>
+            <div class="struct-arrow">↕</div>
+            <div class="struct-block struct-body-block" style="border-radius:4px">
+              <h4>Main Body</h4>
+              <p>Core ideas organised in a logical pattern (5–6 points for 45 min)</p>
+            </div>
+            <div class="struct-arrow">↕</div>
+            <div class="struct-block struct-conclusion">
+              <h4>Conclusion</h4>
+              <p>Reinforces the central idea, leaves a lasting impression</p>
+            </div>
+          </div>
+        </div>
+        <div>
+          <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1rem;">Structuring helps in the following ways:</p>
+          <ul class="tips-list">
+            <li>Establishing the relationship among ideas</li>
+            <li>Developing the complete argument</li>
+            <li>Tightening the text as per time constraints</li>
+            <li>Providing the audience a grip on subject matter</li>
+            <li>Emphasising the significant ideas of the theme</li>
+            <li>Stimulating the audience to learn</li>
+            <li>Registering important concepts with the audience</li>
+          </ul>
+          <div class="notes-card">
+            <div class="nc-label">Pro Tip</div>
+            For a 45-minute speech, limit main points to <strong>5–6 points</strong>. Compose the main body first — it determines both the introduction and conclusion.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.2.7 MAIN BODY -->
+  <div class="section" id="mainbody">
+    <div class="section-header">
+      <div class="section-number">4</div>
+      <div class="section-title">
+        <span>Section 12.2.7</span>
+        Setting the Main Body
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The main body is an orderly arrangement of points on the main theme. The <strong>pattern of organisation</strong> determines the clarity and coherence of the oral presentation.</p>
+
+      <h3 style="font-size:0.95rem;color:var(--navy);margin-bottom:1rem">12.2.7(A) — 6 Patterns for Organising the Main Body</h3>
+      <div class="patterns-grid">
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">📅</span><h4>(a) Chronological Pattern</h4></div>
+          <div class="pattern-body">
+            <p>Points follow a <strong>time sequence</strong>.</p>
+            <p class="pattern-eg">e.g. Historical events, timelines</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">🧭</span><h4>(b) Directional Pattern</h4></div>
+          <div class="pattern-body">
+            <p>Points follow a <strong>physical direction</strong> — top to bottom, left to right etc.</p>
+            <p class="pattern-eg">e.g. Structural design of buildings</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">🔗</span><h4>(c) Logical Pattern</h4></div>
+          <div class="pattern-body">
+            <p>Points have a <strong>cause and effect</strong> relationship — causes to effects or vice versa.</p>
+            <p class="pattern-eg">e.g. Decrease in mortality rate</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">🔧</span><h4>(d) Problem-Solution</h4></div>
+          <div class="pattern-body">
+            <p>Points grouped into a <strong>problem part</strong> and a <strong>solution part</strong>.</p>
+            <p class="pattern-eg">e.g. Unemployment, beggar problem</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">🗂️</span><h4>(e) Topical Pattern</h4></div>
+          <div class="pattern-body">
+            <p>Points divided into <strong>sub-topics</strong> — social, economic, political, local aspects.</p>
+            <p class="pattern-eg">e.g. Role of public undertakings</p>
+          </div>
+        </div>
+        <div class="pattern-card">
+          <div class="pattern-head"><span class="pattern-icon">🧬</span><h4>(f) Psychological Pattern</h4></div>
+          <div class="pattern-body">
+            <p>Points organised by <strong>acceptability</strong> to the audience.</p>
+            <p class="pattern-eg">e.g. Role of parents in child rearing</p>
+          </div>
+        </div>
+      </div>
+
+      <h3 style="font-size:0.95rem;color:var(--navy);margin:1.5rem 0 0.75rem">12.2.7(B) — Techniques to Develop the Main Body</h3>
+      <div class="techniques-list">
+        <div class="technique-item">
+          <div class="technique-head">📖 Definition</div>
+          <div class="technique-body">Four types: <strong>Analytical</strong> (two angles — general & particular class), <strong>Comparative</strong> (examining in different contexts), <strong>Descriptive</strong> (common features), and <strong>Negative</strong> (what it does not mean).</div>
+        </div>
+        <div class="technique-item">
+          <div class="technique-head">💡 Example</div>
+          <div class="technique-body">Two types: <strong>Real examples</strong> (factual) and <strong>Hypothetical examples</strong> (imagined). Well-chosen examples strengthen the analysis of the points.</div>
+        </div>
+        <div class="technique-item">
+          <div class="technique-head">⚖️ Analogy</div>
+          <div class="technique-body">Comparing something <strong>known</strong> to something <strong>unknown</strong> to provide insight. Comparison is made between two items with similar characteristics.</div>
+        </div>
+        <div class="technique-item">
+          <div class="technique-head">🗣️ Testimony</div>
+          <div class="technique-body">Quoting others to support ideas. Four types: <strong>Expert</strong> (recognised authorities), <strong>Prestige</strong> (high status persons), <strong>Peer</strong> (ordinary citizens), and <strong>Lay</strong> (expressed through statistics).</div>
+        </div>
+        <div class="technique-item" style="grid-column: span 2">
+          <div class="technique-head">📊 Statistics</div>
+          <div class="technique-body">Using <strong>numerical data</strong> to clarify ideas and give the audience concrete, measurable evidence for the points being made.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.3 INTRODUCTION -->
+  <div class="section" id="intro">
+    <div class="section-header">
+      <div class="section-number">5</div>
+      <div class="section-title">
+        <span>Section 12.3</span>
+        The Introduction of the Speech
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">A well-planned introduction motivates listeners and generates confidence in the speaker. Speakers should <strong>never start with an apology or doubt</strong>.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:2rem">
+        <div>
+          <p style="font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem">Impact of an Impressive Introduction:</p>
+          <ul class="tips-list">
+            <li>Grabs the attention of the audience</li>
+            <li>Establishes rapport with the audience</li>
+            <li>Earns the trust and belief of the audience</li>
+            <li>Preview removes all anticipation, draws audience to speech</li>
+            <li>Shows speaker's personalisation — creates a feel of significance</li>
+            <li>Creates the first impression of the speaker</li>
+            <li>Effects a smooth transition to the main body</li>
+          </ul>
+        </div>
+        <div>
+          <p style="font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem">10 Methods to Involve the Audience:</p>
+          <div class="intro-methods">
+            <div class="intro-method"><div class="m-num">1</div>Relate an incident to grab attention</div>
+            <div class="intro-method"><div class="m-num">2</div>Make a statement to arouse curiosity</div>
+            <div class="intro-method"><div class="m-num">3</div>Present facts to arrest thinking</div>
+            <div class="intro-method"><div class="m-num">4</div>Give statistics to startle</div>
+            <div class="intro-method"><div class="m-num">5</div>Ask questions to make them ponder</div>
+            <div class="intro-method"><div class="m-num">6</div>Give a friendly look to energise</div>
+            <div class="intro-method"><div class="m-num">7</div>Make an intriguing / surprising statement</div>
+            <div class="intro-method"><div class="m-num">8</div>Quote an eminent person</div>
+            <div class="intro-method"><div class="m-num">9</div>Tell a story to motivate thinking</div>
+            <div class="intro-method"><div class="m-num">10</div>Pay a compliment to flatter the audience</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.4 CONCLUSION -->
+  <div class="section" id="conclusion">
+    <div class="section-header">
+      <div class="section-number">6</div>
+      <div class="section-title">
+        <span>Section 12.4</span>
+        The Conclusion of the Speech
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The conclusion leaves the <strong>final impression</strong> on the minds of listeners. A well-conceived conclusion not only signals the end but also reinforces the central idea. A good speech may lose all its impact if the conclusion is loose.</p>
+      <div class="highlight" style="margin-bottom:1.5rem">
+        <p><strong>Avoid:</strong> Do not end with expressions like "I think that's all I had to say." The conclusion should make clear what the audience should do next.</p>
+      </div>
+      <p style="font-size:0.85rem;font-weight:700;color:var(--navy);margin-bottom:0.75rem">Techniques to Draw an Ending:</p>
+      <div class="conclusion-grid">
+        <div class="conc-item"><div class="ci">💬</div>Give verbal clues e.g. "Let me end by saying", "To sum up"</div>
+        <div class="conc-item"><div class="ci">🎵</div>Decrease the pitch of tone to lower notes</div>
+        <div class="conc-item"><div class="ci">🐢</div>Slow down the articulation of words and phrases</div>
+        <div class="conc-item"><div class="ci">🔁</div>Return to the opening story or incident</div>
+        <div class="conc-item"><div class="ci">📝</div>Make a summary of the speech</div>
+        <div class="conc-item"><div class="ci">✍️</div>Quote an eminent personality</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.5 NOTES -->
+  <div class="section" id="notes">
+    <div class="section-header">
+      <div class="section-number">7</div>
+      <div class="section-title">
+        <span>Section 12.5</span>
+        Preparing Notes for the Speech
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">An efficient speaker never memorises the entire speech — that makes delivery sound <strong>stilted</strong>. Instead, the text is reduced to <strong>short notes / key words on cards</strong>.</p>
+      <div class="cards">
+        <div class="card"><div class="card-icon">🃏</div><h4>Use Cards</h4><p>Cards don't shake when the speaker is nervous. No need for a lectern — cards can be held easily.</p></div>
+        <div class="card"><div class="card-icon">✍️</div><h4>Own Handwriting</h4><p>Cards must be in the speaker's own handwriting. Illegibility during delivery can ruin the speech.</p></div>
+        <div class="card"><div class="card-icon">⏱️</div><h4>Time Duration</h4><p>Write the expected time duration on each card for each specific point covered.</p></div>
+        <div class="card"><div class="card-icon">🔢</div><h4>Number Cards</h4><p>Clip the cards together and number them to avoid confusion during delivery.</p></div>
+        <div class="card"><div class="card-icon">📌</div><h4>Delivery Cues</h4><p>Write reminders on cards: eye contact, no mannerisms, slow down, stress key words, modulate voice.</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.6 ENVIRONMENT -->
+  <div class="section" id="environment">
+    <div class="section-header">
+      <div class="section-number">8</div>
+      <div class="section-title">
+        <span>Section 12.6</span>
+        The Environment for Speaking
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The <strong>venue and physical setting</strong> play a vital role in effective speaking. The speaker must prepare for the environment in advance.</p>
+      <div class="env-grid">
+        <div class="env-block">
+          <div class="env-head">🏛️ Room Acoustics</div>
+          <div class="env-items">
+            <p>Know the size of the room beforehand</p>
+            <p>Large echoing rooms need less resonating sound</p>
+            <p>Acoustically treated rooms create different impressions</p>
+            <p>Practice with the microphone if one is used</p>
+            <p>Check if voice reaches the back row</p>
+          </div>
+        </div>
+        <div class="env-block">
+          <div class="env-head">💡 Room Conditions</div>
+          <div class="env-items">
+            <p>Room must be well-ventilated and well-illuminated</p>
+            <p>No distractions — noise and interruptions must be avoided</p>
+            <p>Seats should not be too comfortable (induces sleep)</p>
+            <p>Listeners should occupy the front rows for better rapport</p>
+          </div>
+        </div>
+        <div class="env-block">
+          <div class="env-head">🪑 Seating Arrangements</div>
+          <div class="env-items">
+            <p><strong>Theatre rows:</strong> Formal, difficult eye contact</p>
+            <p><strong>Horseshoe pattern:</strong> Informal, better participation</p>
+            <p><strong>Curved rows:</strong> Hinders eye contact</p>
+            <p><strong>Around tables:</strong> Very informal (unless divided into groups)</p>
+          </div>
+        </div>
+        <div class="env-block">
+          <div class="env-head">📢 Voice Check</div>
+          <div class="env-items">
+            <p>Test voice in the room independently beforehand</p>
+            <p>Check for echo and reverberation</p>
+            <p>Ensure required power and loudness</p>
+            <p>Adjust delivery style based on acoustics</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.7 MANNER OF SPEAKING -->
+  <div class="section" id="delivery">
+    <div class="section-header">
+      <div class="section-number">9</div>
+      <div class="section-title">
+        <span>Section 12.7</span>
+        The Manner of Speaking
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Effective oral delivery depends on multiple vocal and expressive elements working together in harmony.</p>
+      <div class="manner-grid">
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🔤</span><h4>12.7.1 Words</h4></div>
+          <div class="manner-body">Use positive words. Avoid words like "but", "try", "may be", "perhaps". Avoid sexist and racist connotations. Introvert speakers worry about word choice.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🎭</span><h4>12.7.2 Expression</h4></div>
+          <div class="manner-body">Stress words that highlight key expressions of the theme. Expression reveals how authentic, sincere and enthusiastic the speaker is about the subject.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🏃</span><h4>12.7.3 Pace of Voice</h4></div>
+          <div class="manner-body">Fast passages should be followed by slow ones. Text determines appropriate pace. Variation maintains interest. Too fast = incomprehension; too slow = boredom.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🎵</span><h4>12.7.4 Pitch of Voice</h4></div>
+          <div class="manner-body">Start deep and modulate between high and low according to the text's nature. Tonal variations make speech more meaningful. None likes a monotonous tone.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🔊</span><h4>12.7.5 Power of Voice</h4></div>
+          <div class="manner-body">Vary the power of voice. For thought-provoking passages, <em>drop</em> the power — it has a surprisingly greater influence than raising the power.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">⏸️</span><h4>12.7.6 Pausing</h4></div>
+          <div class="manner-body">An efficient speaker makes strategic pauses to give the audience adequate time to collect and digest speech contents. A pause yields a refreshing help to the audience.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">👄</span><h4>12.7.7 Clarity in Articulation</h4></div>
+          <div class="manner-body">Plosive sounds at word-ends need more power. Vowels require properly opened mouth. Proper breathing is essential. Tongue-twisting words need special care. Words should not run into each other.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">📣</span><h4>12.7.8 Required Loudness</h4></div>
+          <div class="manner-body">Breathing deeply helps make the voice louder. Unless the voice is loud enough, people do not take interest in listening. Practice deep breathing for volume.</div>
+        </div>
+        <div class="manner-card">
+          <div class="manner-head"><span class="mi">🔁</span><h4>12.7.9 Hamming</h4></div>
+          <div class="manner-body">An efficient speaker uses a variety of expressions because a large group has listeners with widely differing mental and analytical levels. Hamming maintains the same effect as speaking to a small group without much variety in expression.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.8 TIMING -->
+  <div class="section" id="timing">
+    <div class="section-header">
+      <div class="section-number">10</div>
+      <div class="section-title">
+        <span>Section 12.8</span>
+        Timing for the Speech
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">An efficient speaker arranges the text so that listeners do not get restless till the end. <strong>Time of day</strong> also affects the audience — afternoon hours rarely spark interest.</p>
+      <div class="timing-diagram">
+        <div class="timing-label">Audience Concentration Level Over Time (Typical Speech)</div>
+        <div class="timing-bar-wrap">
+          <div class="timing-bar-fill" style="width:100%"></div>
+        </div>
+        <div class="timing-labels">
+          <span>🔸 Low (Start)</span>
+          <span>📈 Rising</span>
+          <span>🔝 Peak</span>
+          <span>📉 Falling</span>
+          <span>🔸 Rises again (End)</span>
+        </div>
+      </div>
+      <div class="highlight">
+        <p><strong>Key Insight:</strong> Initially concentration is not much, then it rises to its peak, then it starts falling. The end of the speech again increases the concentration level. An efficient speaker uses concentration-enhancing practices to extend the moderate concentration span.</p>
+      </div>
+      <p style="font-size:0.87rem;color:var(--text-muted);margin-top:1rem">The speaker also has a specific time of day when they are in their best physical and mental state — try to schedule the speech during that period.</p>
+    </div>
+  </div>
+
+  <!-- 12.9 BODY LANGUAGE -->
+  <div class="section" id="bodylang">
+    <div class="section-header">
+      <div class="section-number">11</div>
+      <div class="section-title">
+        <span>Section 12.9</span>
+        Body Language
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The audience gets as much information from <strong>body language</strong> as from verbal means. According to Murray Miazock, 90% of first impressions are based on non-verbal communication and only 10% on verbal communication.</p>
+      <div class="highlight" style="margin-bottom:1.5rem">
+        <p><strong>Remember:</strong> When our visuals match our verbals, we make an authentic presentation of what we speak. Body language is highly individualised.</p>
+      </div>
+      <div class="body-lang-spokes">
+        <div class="spoke-item">
+          <div class="si">😊</div>
+          <h4>12.9.1 Smile</h4>
+          <p>A powerful gesture — hides nervousness, relaxes vocal cords, makes voice interesting. Positive facial expressions (interest, happiness, surprise) make a speaker effective.</p>
+        </div>
+        <div class="spoke-item">
+          <div class="si">👁️</div>
+          <h4>12.9.2 Eye Contact</h4>
+          <p>Look straight into eyes to gauge reactions and show confidence. Change eye contact frequently during presentation. Drooping head and furtive glances show nervousness.</p>
+        </div>
+        <div class="spoke-item">
+          <div class="si">🙌</div>
+          <h4>12.9.3 Hand Movements</h4>
+          <p>Indicate psychological states — animated or relaxed. Free use of hand gestures reflects a positive attitude. Sagging hands display nervousness and low credibility.</p>
+        </div>
+        <div class="spoke-item">
+          <div class="si">🧍</div>
+          <h4>12.9.4 Standing Posture</h4>
+          <p>Stand erect, hands out of pockets, feet slightly apart. Upright posture (shoulders back, chest out) generates a confident image. Avoid standing behind a desk/lectern.</p>
+        </div>
+        <div class="spoke-item">
+          <div class="si">🚫</div>
+          <h4>12.9.5 No Mannerisms</h4>
+          <p>Don't stand rigid or akimbo. Don't jangle keys/coins or wave arms unusually. Repeated gestures make the audience lose concentration. Move within a yard radius to show confidence.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.10 AV AIDS -->
+  <div class="section" id="avaid">
+    <div class="section-header">
+      <div class="section-number">12</div>
+      <div class="section-title">
+        <span>Section 12.10</span>
+        Audio-Visual Aids
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">Audio-visual aids supplement messages making the speech <strong>vivid, interesting and stimulating</strong>. However, too many aids cripple the speaker's impact.</p>
+      <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:0.75rem">Common AV Aids:</p>
+      <div class="av-grid">
+        <div class="av-item">🖊️ Blackboards</div>
+        <div class="av-item">📟 Electronic Boards</div>
+        <div class="av-item">📋 Flip Charts</div>
+        <div class="av-item">🧵 Felt Boards</div>
+        <div class="av-item">📽️ Overhead Projectors</div>
+        <div class="av-item">🎞️ Slide Projectors</div>
+        <div class="av-item">🎬 Movie Film Projectors</div>
+        <div class="av-item">💿 Video / Audio CDs</div>
+        <div class="av-item">📼 Video Tape Recorders</div>
+        <div class="av-item">🗺️ Maps & Charts</div>
+        <div class="av-item">📐 Diagrams & Models</div>
+        <div class="av-item">🖥️ CD ROMs</div>
+      </div>
+
+      <h3 style="font-size:0.95rem;color:var(--navy);margin:1.5rem 0 0.75rem">6 Rules When Presenting Visual Aids:</h3>
+      <ul class="tips-list">
+        <li>Take care of visibility (visual aids) and audibility (aural aids) for the entire audience</li>
+        <li>Provide explanation if the AV aid requires it</li>
+        <li>Audio-visual aids must fit into the discourse as part of the presentation</li>
+        <li>Supplement AV aids with verbal means and body language as required</li>
+        <li>Speak to the <em>audience</em>, not to the visual aids</li>
+        <li>The speaker should not act as a barrier to proper viewing of visual aids</li>
+      </ul>
+      <div class="highlight" style="margin-top:1rem">
+        <p><strong>Remember:</strong> For audio aids, room acoustics are the primary requirement. For visual aids, proper lighting is essential. AV aids should draw attention to key items and sustain the interest of the audience.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- 12.11 DISCUSSION -->
+  <div class="section" id="discussion">
+    <div class="section-header">
+      <div class="section-number">13</div>
+      <div class="section-title">
+        <span>Section 12.11</span>
+        Discussion & Audience Participation
+      </div>
+    </div>
+    <div class="section-body">
+      <p class="section-intro">The ending of an effective speech depends upon how well the audience has participated. Audience participation must be carefully planned within time constraints.</p>
+      <div class="discussion-box">
+        <h4>Best Practices for Q&A and Discussion</h4>
+        <ul>
+          <li>Plan separate Q&A sessions in advance</li>
+          <li>Divide a large audience into groups for separate sessions</li>
+          <li>Give audience time to think before questions</li>
+          <li>Repeat the question before answering it</li>
+          <li>Answer as concisely as possible</li>
+          <li>If unsure, invite audience members to answer</li>
+          <li>Give all groups a chance to ask clarification questions</li>
+          <li>Remain prepared with answers to anticipated questions</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Scholar<span>Nest</span></div>
+  <p>Chapter 12 · The Process of Speaking · An Approach to Communication Skills</p>
+  <p style="margin-top:8px">© ScholarNest · Notes compiled for academic use</p>
+</footer>
+
+</body>
+</html>
